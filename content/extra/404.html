@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page not found – {{ SITENAME }}{% endblock %}
+{% block content %}
+<article class="entry">
+  <header><h1>Lost at sea</h1></header>
+  <div class="entry-content">
+    <p>We couldn't find that page. Try the <a href="{{ SITEURL }}/">latest posts</a> or the <a href="{{ SITEURL }}/archive/">list of all posts</a>.</p>
+  </div>
+</article>
+{% endblock %}

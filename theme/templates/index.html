@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ SITENAME }}{% if articles_page and articles_page.number > 1 %} – Page {{ articles_page.number }}{% else %} – {{ SITESUBTITLE }}{% endif %}{% endblock %}
+{% block content %}
+<section class="post-list">
+  {% if articles_page and articles_page.number == 1 %}<h1 class="list-heading">Latest from Calista</h1>{% endif %}
+  {% for article in (articles_page.object_list if articles_page else articles) %}
+    {% include "_post_card.html" %}
+  {% endfor %}
+</section>
+{% include "_pagination.html" %}
+{% include "_categories.html" %}
+{% endblock %}

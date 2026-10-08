@@ -1,0 +1,2 @@
+# Building the site (this is all GitHub needs)
+pelican[markdown]==4.12.0

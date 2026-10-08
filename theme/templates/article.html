@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title|striptags }} – {{ SITENAME }}{% endblock %}
+{% block description %}{{ article.summary|striptags|truncate(160) }}{% endblock %}
+{% block head %}{% set og = article.content|first_image %}{% if og %}<meta property="og:image" content="{{ og }}">{% endif %}
+  <meta property="og:title" content="{{ article.title|striptags }}">{% endblock %}
+{% block content %}
+<article class="entry">
+  <header>
+    <p class="meta"><time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
+      {% if article.category.name != 'Uncategorized' %} · <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>{% endif %}
+      {% if article.status == 'draft' %} · <strong class="draft">DRAFT – not published</strong>{% endif %}</p>
+    <h1>{{ article.title }}</h1>
+  </header>
+  <div class="entry-content">
+    {{ article.content|lazy_images }}
+  </div>
+</article>
+{# articles is newest-first: the one just before this post is "newer", just after is "older" #}
+{% set ns = namespace(older=None, newer=None, found=False) %}
+{% for a in articles %}
+  {% if ns.found %}{% if ns.older is none %}{% set ns.older = a %}{% endif %}
+  {% elif a.source_path == article.source_path %}{% set ns.found = True %}
+  {% else %}{% set ns.newer = a %}{% endif %}
+{% endfor %}
+{% set older = ns.older if ns.found else None %}
+{% set newer = ns.newer if ns.found else None %}
+<nav class="post-nav" aria-label="Neighbouring posts">
+  {% if older %}<a class="older" href="{{ SITEURL }}/{{ older.url }}"><span>← Previous post</span>{{ older.title }}</a>{% else %}<span></span>{% endif %}
+  {% if newer %}<a class="newer" href="{{ SITEURL }}/{{ newer.url }}"><span>Next post →</span>{{ newer.title }}</a>{% else %}<span></span>{% endif %}
+</nav>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% set thumb = article.content|first_image %}
+<article class="card{% if not thumb %} no-thumb{% endif %}">
+  {% if thumb %}
+  <a class="card-thumb" href="{{ SITEURL }}/{{ article.url }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ thumb }}" alt="" loading="lazy">
+  </a>
+  {% endif %}
+  <div class="card-body">
+    <p class="meta"><time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
+      {% if article.category.name != 'Uncategorized' %} · <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>{% endif %}</p>
+    <h2><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h2>
+    <p class="summary">{{ article.summary|striptags|truncate(320) }}</p>
+    <a class="more" href="{{ SITEURL }}/{{ article.url }}">Continue reading<span class="visually-hidden"> {{ article.title }}</span> →</a>
+  </div>
+</article>

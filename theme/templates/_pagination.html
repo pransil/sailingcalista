@@ -1,0 +1,11 @@
+{% if articles_page and articles_paginator.num_pages > 1 %}
+<nav class="pager" aria-label="More posts">
+  {% if articles_page.has_next() %}
+  <a class="older" href="{{ SITEURL }}/{{ articles_next_page.url }}">← Older posts</a>
+  {% else %}<span></span>{% endif %}
+  <span class="pageno">Page {{ articles_page.number }} of {{ articles_paginator.num_pages }}</span>
+  {% if articles_page.has_previous() %}
+  <a class="newer" href="{{ SITEURL }}/{{ articles_previous_page.url }}">Newer posts →</a>
+  {% else %}<span></span>{% endif %}
+</nav>
+{% endif %}

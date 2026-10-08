@@ -1,0 +1,7 @@
+output/
+__pycache__/
+*.pyc
+.venv/
+*.part
+fetch_failures.csv
+missing_photos.html

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ category }} – {{ SITENAME }}{% endblock %}
+{% block content %}
+<section class="post-list">
+  <h1 class="list-heading">{{ category }}</h1>
+  {% for article in articles_page.object_list %}
+    {% include "_post_card.html" %}
+  {% endfor %}
+</section>
+{% include "_pagination.html" %}
+{% include "_categories.html" %}
+{% endblock %}

@@ -1,0 +1,6 @@
+# For the helper scripts in tools/ (run on your own computer)
+-r requirements.txt
+pillow>=10
+# only needed to re-run the one-time WordPress conversion:
+beautifulsoup4>=4.12
+markdownify>=0.13

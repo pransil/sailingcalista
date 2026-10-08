@@ -1,0 +1,11 @@
+<aside class="places">
+  <h2>Browse by place</h2>
+  <ul>
+    {% for cat, cat_articles in categories|sort(attribute='0.name') %}
+      {% if cat.name != 'Uncategorized' %}
+      <li><a href="{{ SITEURL }}/{{ cat.url }}">{{ cat }}</a> <span>{{ cat_articles|length }}</span></li>
+      {% endif %}
+    {% endfor %}
+    <li><a href="{{ SITEURL }}/archive/">All posts by date</a></li>
+  </ul>
+</aside>
