@@ -5,3 +5,8 @@ __pycache__/
 *.part
 fetch_failures.csv
 missing_photos.html
+.match_cache/
+CalistaOriginals/
+gphotos/
+*.MOV
+*.mov

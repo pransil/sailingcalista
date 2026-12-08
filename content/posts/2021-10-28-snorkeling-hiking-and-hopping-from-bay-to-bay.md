@@ -43,8 +43,8 @@ There were lots of King Angelfish who seemed quite happy to hang around for me t
 ![A group of Graybar Grunts]({static}/images/cruisersat/62873164.jpg)
 *A group of Graybar Grunts*
 
-![The largest school of Threebanded Butterflyfish I have seen]({static}/images/cruisersat/836764842.jpg)
-*The largest school of Threebanded Butterflyfish I have seen*
+![A pair of Threebanded Butterflyfish]({static}/images/cruisersat/836764842.jpg)
+*A pair of Threebanded Butterflyfish*
 
 ![A Cortez Rainbow Wrasse with very distinctive markings on the pectoral fins]({static}/images/cruisersat/258368076.jpg)
 *A Cortez Rainbow Wrasse with very distinctive markings on the pectoral fins*

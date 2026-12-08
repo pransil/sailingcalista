@@ -14,6 +14,7 @@ tools/
   fetch_images.py      one-time: download all the photos from the old site
   fetch_from_wayback.py  one-time: recover lost CruiserSat photos from archive.org
   missing_photos.py    checklist of photos still missing (missing_photos.html)
+  match_photos.py      click-to-match the lost photos against your originals
   place_photo.py       put one of your originals in place of a missing photo
   new_post.py          start a new post and resize its photos
   convert_wordpress.py one-time: the WordPress → Markdown conversion (done)
@@ -131,6 +132,59 @@ Then open <http://localhost:8000>. Drafts appear at `/drafts/<slug>/`.
    it at GoDaddy and get the transfer code.
 
 ---
+
+## Restoring the lost photos (2020–2022 posts)
+
+About 490 photos from 76 posts (Oct 2020 – Jun 2022) were lost when
+CruiserSat shut down, and the Internet Archive doesn't have copies. Until
+each one is put back, the site simply leaves it out.
+
+**1. Export your originals for 15 Oct 2020 – 15 Jun 2022**
+
+*Apple Photos* (most of the underwater shots):
+1. **File → New Smart Album**. Set the condition **Date Captured — is in
+   the range — 10/15/2020 to 6/15/2022**, then click OK.
+2. Open the album and select all (⌘A).
+3. Choose **File → Export → Export Unmodified Originals…** and save into
+   a new folder, e.g. `~/CalistaOriginals/apple`. This keeps each photo's
+   original date. If "Optimize Mac Storage" is on in iCloud, Photos
+   downloads the originals first, which can take a while.
+4. Many iPhone originals are HEIC files. Install support for them:
+   `pip3 install pillow-heif`
+
+*Google Photos* (most of the rest):
+1. Go to <https://takeout.google.com> and click **Deselect all**. Tick
+   **Google Photos** only.
+2. Click **All photo albums included** and choose just the year folders,
+   "Photos from 2020", "Photos from 2021" and "Photos from 2022".
+3. Choose **Next → Export once → .zip**, then **Create export**. Google
+   emails you when it's ready (this can take hours).
+4. Download the zip(s) and unzip into e.g. `~/CalistaOriginals/google`.
+   Keep the `.json` files: they hold each photo's date.
+
+**2. Match them**
+
+```bash
+python3 tools/match_photos.py ~/CalistaOriginals/apple ~/CalistaOriginals/google
+```
+
+Your browser opens a page with a post's text on the left, with a box where
+each lost photo was (plus its caption), and your photos from around that
+post's date on the right. Click a box, then click the photo. It is saved
+right away, and the next empty box is selected. Tips:
+
+* Use ◀ ▶ or the list at the top to move between posts.
+* Widen "days before / after" if a photo isn't there. Underwater cameras
+  often have their clock set wrong.
+* "all sources" can be narrowed to just `apple` or just `google`.
+* 🔍 enlarges a photo. **Remove** undoes a match.
+* Stop any time with Ctrl-C in Terminal. Your progress is kept.
+
+**3. Publish what you matched**
+
+```bash
+git add . && git commit -m "Restore photos" && git push
+```
 
 ## Writing a new post
 

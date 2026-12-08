@@ -59,6 +59,12 @@ A couple lovely Butterfly Fish
 
 A white-tipped reef shark on patrol. This guy was about 5 ft long.
 
+<video controls playsinline preload="metadata" poster="{static}/images/2022/06/BlacktipReefShark.jpg">
+<source src="{static}/images/2022/06/BlacktipReefShark.mp4" type="video/mp4">
+</video>
+
+A black-tipped reef shark going by just a few feet away (a 6 second clip).
+
 ![]({static}/images/2023/11/3674E6D3-E57B-44A0-A428-7609CF73C475_1_105_c.jpeg)
 
 A Hump Headed Wrasse, about 5 ft long and definitely out-weighed me!
